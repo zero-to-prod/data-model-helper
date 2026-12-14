@@ -101,11 +101,17 @@ trait DataModelHelper
         return $mapper($value ?? [], $args['level'] ?? 1);
     }
 
+    /**
+     * @link https://github.com/zero-to-prod/data-model-helper
+     */
     function testFunction()
     {
         $this->validateModel([]);
     }
 
+    /**
+     * @link https://github.com/zero-to-prod/data-model-helper
+     */
     public function validateModel(array $value)
     {
         return $value;
