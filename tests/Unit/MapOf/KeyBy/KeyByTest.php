@@ -78,4 +78,18 @@ class KeyByTest extends TestCase
         self::assertEquals('John Doe', $User->AliasesCollection->items['jd1']->name);
         self::assertEquals('John Smith', $User->AliasesCollection->items['js1']->name);
     }
+
+    #[Test] public function collectionInputWithKeyBy(): void
+    {
+        $Input = new Collection(null);
+        $Input->items = [
+            ['id' => 'jd1', 'name' => 'John Doe'],
+            ['id' => 'js1', 'name' => 'John Smith'],
+        ];
+
+        $User = User::from(['AliasesCollection' => $Input]);
+
+        self::assertEquals('John Doe', $User->AliasesCollection->items[0]->name);
+        self::assertEquals('John Smith', $User->AliasesCollection->items[1]->name);
+    }
 }

@@ -77,7 +77,7 @@ trait DataModelHelper
         $map = $args['map_via'] ?? 'map';
 
         $mapper = static function ($value, $level = 1) use ($args, $map, $type, $method, &$mapper) {
-            if (($args['key_by'] ?? null) && count(array_column($value, ($args['key_by'] ?? null)))) {
+            if (($args['key_by'] ?? null) && is_array($value) && count(array_column($value, ($args['key_by'] ?? null)))) {
                 $value = array_combine(array_column($value, ($args['key_by'] ?? null)), $value);
             }
 
@@ -100,6 +100,18 @@ trait DataModelHelper
 
         return $mapper($value ?? [], $args['level'] ?? 1);
     }
+
+    function testFunction()
+    {
+        $this->validateModel([]);
+    }
+
+    public function validateModel(array $value)
+    {
+        return $value;
+    }
+
+
 
     /**
      * Perform a regular expression search and replace.
